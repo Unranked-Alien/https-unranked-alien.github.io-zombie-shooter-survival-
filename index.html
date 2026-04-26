@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zombie Shooter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <div class="hud">
+        <div>
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Wave</span>
+          <strong id="wave">1</strong>
+        </div>
+        <div>
+          <span class="label">Health</span>
+          <strong id="health">100</strong>
+        </div>
+        <div>
+          <span class="label">Ammo</span>
+          <strong id="ammo">15 / 15</strong>
+        </div>
+        <div>
+          <span class="label">Coins</span>
+          <strong id="coins">0</strong>
+        </div>
+        <div>
+          <span class="label">Pause</span>
+          <button id="pause-button" type="button">Pause</button>
+        </div>
+      </div>
+
+      <div class="build-panel">
+        <span class="label">Current Upgrades</span>
+        <div id="upgrade-summary" class="upgrade-summary">No upgrades yet.</div>
+      </div>
+
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-hud-top">
+          <span id="boss-name">Boss</span>
+          <span id="boss-health-text">0 / 0</span>
+        </div>
+        <div class="boss-bar">
+          <div id="boss-bar-fill" class="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <canvas id="game" width="960" height="540" aria-label="Zombie shooter game area"></canvas>
+
+      <div class="controls">
+        <p><kbd>W A S D</kbd> move</p>
+        <p><kbd>Mouse</kbd> aim</p>
+        <p><kbd>Click</kbd> shoot</p>
+        <p><kbd>R</kbd> reload</p>
+      </div>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card start-card">
+          <span class="eyebrow">Survival Arena</span>
+          <h1>Zombie Shooter</h1>
+          <p id="overlay-text">Hold the line.</p>
+          <div class="menu-stats">
+            <div class="menu-stat">
+              <span>Fight</span>
+              <strong>Waves Of Zombies</strong>
+            </div>
+            <div class="menu-stat">
+              <span>Build</span>
+              <strong>Stack Upgrades</strong>
+            </div>
+            <div class="menu-stat">
+              <span>Survive</span>
+              <strong>Bosses Every 5 Waves</strong>
+            </div>
+          </div>
+          <div class="customizer">
+            <span class="label">Character Customization</span>
+            <div class="customizer-grid">
+              <label class="color-field">
+                <span>Body Color</span>
+                <input id="body-color" type="color" value="#58c4dd">
+              </label>
+              <label class="color-field">
+                <span>Gun Color</span>
+                <input id="gun-color" type="color" value="#d8f3ff">
+              </label>
+            </div>
+          </div>
+          <button id="restart">Start Game</button>
+          <button id="continue-button" class="secondary-action hidden" type="button">Keep Going</button>
+          <p class="menu-tip">Move with <kbd>W A S D</kbd>, shoot with <kbd>Click</kbd>, reload with <kbd>R</kbd>, and pause with <kbd>P</kbd>.</p>
+        </div>
+      </div>
+
+      <div id="upgrade-overlay" class="overlay hidden">
+        <div class="overlay-card upgrade-card">
+          <h2>Choose An Upgrade</h2>
+          <p>New wave incoming. Take one boost before the horde reaches you.</p>
+          <div id="upgrade-list" class="upgrade-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
